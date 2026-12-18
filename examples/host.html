@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Example: your app embedding Fourfold</title>
+  <style>
+    body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f4f5f7; color: #16181d; }
+    main { max-width: 1200px; margin: 0 auto; padding: 32px 20px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    #chosen { margin-top: 16px; padding: 14px 16px; background: #fff; border: 1px solid #d5d9e0; border-radius: 10px; display: none; }
+    iframe { width: 100%; height: 600px; border: 0; display: block; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Pick a design for your website</h1>
+    <p>This page stands in for your own app. It sends the business details to Fourfold and gets the chosen design back.</p>
+    <iframe id="fourfold" title="Website design options"></iframe>
+    <div id="chosen"></div>
+  </main>
+
+  <script>
+    // Where your Fourfold server runs.
+    const FOURFOLD = 'http://localhost:8787';
+
+    // In your app, this comes from the specs your app generated plus what the user gave you.
+    const job = {
+      type: 'fourfold:generate',
+      business: {
+        name: 'Kora Coffee',
+        industry: 'Specialty coffee roastery',
+        description: 'Kora roasts single-origin coffee in small batches in Bengaluru and ships it fresh across India within 48 hours.',
+        audience: 'Young professionals who care about good coffee',
+        tone: 'Warm, crafted, a little playful',
+        goal: 'Shop the beans',
+      },
+      referenceUrls: ['https://bluebottlecoffee.com'],
+      designNotes: 'Modern, not rustic.',
+      designImage: null, // or a data:image/... URL of the user's logo or design
+    };
+
+    const frame = document.getElementById('fourfold');
+    frame.src = FOURFOLD + '/?embed';
+
+    window.addEventListener('message', (e) => {
+      if (e.origin !== FOURFOLD) return; // only listen to Fourfold
+      const msg = e.data;
+      if (msg.type === 'fourfold:ready') frame.contentWindow.postMessage(job, FOURFOLD);
+      if (msg.type === 'fourfold:resize') frame.style.height = msg.height + 'px';
+      if (msg.type === 'fourfold:chosen') {
+        // Save msg.brief in your app, then use it to build the full site.
+        const box = document.getElementById('chosen');
+        box.style.display = 'block';
+        box.textContent = 'Your app received the chosen design: ' + msg.brief.name + ' (' + msg.brief.hero + ' hero, ' + msg.brief.fonts.heading + ')';
+      }
+    });
+  </script>
+</body>
+</html>

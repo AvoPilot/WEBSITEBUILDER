@@ -1,0 +1,115 @@
+/* The generated landing page. Sizes use container units (cqw) so a page looks the
+   same in a small preview card and full screen. */
+.site {
+  container-type: inline-size;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  min-height: 100%;
+  overflow: hidden;
+}
+.site *,
+.site *::before,
+.site *::after { box-sizing: border-box; }
+.site h1, .site h2, .site h3 { font-family: var(--font-heading); font-weight: 700; margin: 0; letter-spacing: -0.02em; }
+.site p { margin: 0; }
+.site a { color: inherit; text-decoration: none; }
+.site a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* nav */
+.s-nav {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; gap: 32px;
+  padding: 26px 5cqw;
+}
+.s-brand { font-family: var(--font-heading); font-weight: 700; font-size: 22px; letter-spacing: -0.01em; margin-right: auto; }
+.s-links { display: flex; gap: 28px; color: var(--muted); font-size: 15px; }
+.s-links a:hover { color: var(--text); }
+
+/* buttons */
+.s-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--primary); color: var(--on-primary) !important;
+  padding: 15px 28px; border-radius: var(--btn-radius);
+  font-weight: 700; font-size: 16px; white-space: nowrap;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.s-btn:hover { filter: brightness(1.08); }
+.s-btn:active { transform: scale(0.97); }
+.s-btn-small { padding: 10px 20px; font-size: 14px; }
+.s-ghost { font-weight: 600; padding: 15px 6px; border-bottom: 2px solid color-mix(in srgb, var(--text) 30%, transparent); }
+.s-ghost:hover { border-color: var(--text); }
+
+/* hero, shared */
+.s-hero { position: relative; min-height: 700px; }
+.s-stage { position: absolute; inset: 0; }
+.s-canvas { width: 100% !important; height: 100% !important; }
+.s-hero-text { position: relative; z-index: 2; }
+.s-tag {
+  display: inline-block; font-size: 14px; font-weight: 600; color: var(--accent);
+  padding: 6px 14px; border-radius: var(--btn-radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  margin-bottom: 22px;
+}
+.s-sub { color: var(--muted); font-size: 19px; max-width: 34em; margin-top: 22px; }
+.s-actions { display: flex; gap: 22px; align-items: center; margin-top: 34px; flex-wrap: wrap; }
+
+/* layout: centered — 3D above, text centred below with a soft fade behind it */
+.layout-centered .s-hero { margin-top: -88px; padding-top: 88px; min-height: 800px; display: flex; align-items: flex-end; justify-content: center; }
+.layout-centered .s-hero::after {
+  content: ''; position: absolute; inset: auto 0 0 0; height: 62%; z-index: 1; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 88%, transparent) 55%, var(--bg));
+}
+.layout-centered.hero-waves .s-hero::after { height: 45%; }
+.layout-centered .s-hero-text { text-align: center; padding: 0 6cqw 70px; max-width: 980px; }
+.layout-centered h1 { font-size: clamp(40px, 6.6cqw, 104px); line-height: 1.02; }
+.layout-centered .s-sub { margin-left: auto; margin-right: auto; }
+.layout-centered .s-actions { justify-content: center; }
+
+/* layout: split — text left, 3D right */
+.layout-split .s-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 720px; }
+.layout-split .s-stage { position: relative; inset: auto; grid-column: 2; grid-row: 1; margin: 0 4cqw 40px 0; border-radius: var(--box-radius); overflow: hidden; }
+.layout-split .s-hero-text { grid-column: 1; grid-row: 1; align-self: center; padding: 0 3cqw 40px 5cqw; }
+.layout-split h1 { font-size: clamp(38px, 5.2cqw, 84px); line-height: 1.02; }
+
+/* layout: editorial — giant headline, 3D framed bottom right */
+.layout-editorial .s-hero { display: grid; grid-template-columns: 1.05fr 1fr; grid-template-rows: auto 1fr; padding: 10px 5cqw 50px; gap: 0 4cqw; min-height: 720px; }
+.layout-editorial .s-hero-text { display: contents; }
+.layout-editorial .s-tag { grid-column: 1 / -1; justify-self: start; }
+.layout-editorial h1 { grid-column: 1 / -1; font-size: clamp(44px, 8.6cqw, 148px); line-height: 0.92; letter-spacing: -0.045em; max-width: 13ch; }
+.layout-editorial .s-sub, .layout-editorial .s-actions { grid-column: 1; }
+.layout-editorial .s-sub { align-self: start; margin-top: 36px; }
+.layout-editorial .s-stage { position: relative; inset: auto; grid-column: 2; grid-row: 3 / span 3; min-height: 340px; margin-top: 30px; border-radius: var(--box-radius); overflow: hidden; background: color-mix(in srgb, var(--surface) 70%, var(--bg)); }
+.layout-editorial .s-hero { grid-template-rows: auto auto auto auto 1fr; }
+
+/* features */
+.s-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4cqw; padding: 90px 5cqw; }
+.s-feature { border-top: 2px solid var(--primary); padding-top: 24px; }
+.s-feature h3 { font-size: 24px; margin-bottom: 10px; }
+.s-feature p { color: var(--muted); max-width: 30em; }
+.layout-editorial .s-feature { border-top-color: var(--text); }
+
+/* call-to-action band */
+.s-band {
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+  margin: 0 5cqw; padding: 56px 5cqw; border-radius: var(--box-radius);
+  background: var(--surface);
+}
+.s-band h2 { font-size: clamp(28px, 3.4cqw, 48px); line-height: 1.08; margin-bottom: 10px; }
+.s-band p { color: var(--muted); }
+.s-footer { display: flex; justify-content: space-between; padding: 40px 5cqw; color: var(--muted); font-size: 14px; }
+
+/* narrow screens */
+@container (max-width: 760px) {
+  .s-links { display: none; }
+  .layout-split .s-hero, .layout-editorial .s-hero { display: flex; flex-direction: column; }
+  .layout-split .s-stage, .layout-editorial .s-stage { min-height: 340px; margin: 0 5cqw 20px; order: -1; }
+  .layout-editorial .s-hero-text { display: block; }
+  .s-features { grid-template-columns: 1fr; padding: 60px 6cqw; }
+  .s-band { flex-direction: column; align-items: flex-start; }
+}
+
+/* In the centred layout the tag would sit on the brightest part of the 3D scene. */
+.layout-centered .s-tag { display: none; }

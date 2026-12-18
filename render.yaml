@@ -1,0 +1,17 @@
+# Render Blueprint: in Render, choose New > Blueprint and pick this repo.
+services:
+  - type: web
+    name: fourfold
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true # every push to GitHub redeploys
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false # Render asks you for this when you create the service
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false # your app's address, e.g. https://app.example.com
